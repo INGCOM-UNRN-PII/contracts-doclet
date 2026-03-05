@@ -42,7 +42,7 @@ public abstract class ContractTaglet implements Taglet {
         }
         
         StringBuilder sb = new StringBuilder();
-        sb.append("<dt><span class="simpleTagLabel">")
+        sb.append("<dt><span class=\"simpleTagLabel\">")
           .append(header)
           .append(":</span></dt>");
         
