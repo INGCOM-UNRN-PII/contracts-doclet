@@ -1,21 +1,42 @@
 package com.example.contracts.doclet;
 
 import jdk.javadoc.doclet.Taglet;
+import javax.lang.model.element.Element;
+import com.sun.source.doctree.DocTree;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Clase encargada de registrar todas las etiquetas de contrato.
- * Se puede usar en javadoc con: -taglet com.example.contracts.doclet.ContractTaglets
+ * Implementa Taglet para evitar ClassCastException, aunque su función principal es el registro.
  */
-public class ContractTaglets {
+public class ContractTaglets implements Taglet {
+    
     public static void register(Map<String, Taglet> tagletMap) {
-        addTaglet(tagletMap, new PreConditionTaglet());
-        addTaglet(tagletMap, new PostConditionTaglet());
-        addTaglet(tagletMap, new InvariantTaglet());
-        addTaglet(tagletMap, new ThrowsContractTaglet());
+        tagletMap.put("pre", new PreConditionTaglet());
+        tagletMap.put("post", new PostConditionTaglet());
+        tagletMap.put("inv", new InvariantTaglet());
+        tagletMap.put("throwsContract", new ThrowsContractTaglet());
     }
 
-    private static void addTaglet(Map<String, Taglet> tagletMap, Taglet taglet) {
-        tagletMap.put(taglet.getName(), taglet);
+    @Override
+    public Set<Location> getAllowedLocations() {
+        return Set.of();
+    }
+
+    @Override
+    public boolean isInlineTag() {
+        return false;
+    }
+
+    @Override
+    public String getName() {
+        return "ContractTagletsRegisterer";
+    }
+
+    @Override
+    public String toString(List<? extends DocTree> tags, Element element) {
+        return "";
     }
 }
