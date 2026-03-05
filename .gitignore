@@ -1,0 +1,12 @@
+# Gradle
+.gradle/
+build/
+
+# Java
+*.class
+*.jar
+
+# IDE
+.idea/
+.vscode/
+*.iml
