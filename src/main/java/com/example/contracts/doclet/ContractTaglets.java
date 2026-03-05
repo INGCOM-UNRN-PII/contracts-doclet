@@ -12,6 +12,7 @@ public class ContractTaglets {
         addTaglet(tagletMap, new PreConditionTaglet());
         addTaglet(tagletMap, new PostConditionTaglet());
         addTaglet(tagletMap, new InvariantTaglet());
+        addTaglet(tagletMap, new ThrowsContractTaglet());
     }
 
     private static void addTaglet(Map<String, Taglet> tagletMap, Taglet taglet) {
