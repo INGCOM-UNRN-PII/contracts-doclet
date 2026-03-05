@@ -1,9 +1,15 @@
 package com.example.contracts.doclet;
 
-import jdk.javadoc.doclet.Taglet;
-import java.util.Map;
-
+/**
+ * Taglet para documentar precondiciones de un método o constructor.
+ * <p>
+ * Representa la etiqueta {@code @pre} que describe los requisitos previos para ejecutar un método.
+ * </p>
+ */
 public class PreConditionTaglet extends ContractTaglet {
+    /**
+     * Crea un nuevo PreConditionTaglet para documentar precondiciones.
+     */
     public PreConditionTaglet() {
         super("pre", "Precondiciones");
     }
