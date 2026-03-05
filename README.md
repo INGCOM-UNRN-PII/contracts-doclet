@@ -25,7 +25,7 @@ Para usar este doclet en tu proyecto, configura la tarea `javadoc` de la siguien
 2.  Añade la dependencia (ejemplo si está en GitHub Packages):
     ```gradle
     dependencies {
-        contractDoclet 'com.example.contracts:contract-docs:1.0.0'
+        contractDoclet 'ar.unrn.contracts:contract-docs:1.0.0'
     }
     ```
 
@@ -35,10 +35,10 @@ Para usar este doclet en tu proyecto, configura la tarea `javadoc` de la siguien
         options {
             tagletPath configurations.contractDoclet.files.toList()
             addMultilineStringsOption('taglet').setValue([
-                'com.example.contracts.doclet.PreConditionTaglet',
-                'com.example.contracts.doclet.PostConditionTaglet',
-                'com.example.contracts.doclet.InvariantTaglet',
-                'com.example.contracts.doclet.ThrowsContractTaglet'
+                'ar.unrn.contracts.doclet.PreConditionTaglet',
+                'ar.unrn.contracts.doclet.PostConditionTaglet',
+                'ar.unrn.contracts.doclet.InvariantTaglet',
+                'ar.unrn.contracts.doclet.ThrowsContractTaglet'
             ])
         }
     }

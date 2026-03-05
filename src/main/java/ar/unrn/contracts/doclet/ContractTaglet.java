@@ -1,4 +1,4 @@
-package com.example.contracts.doclet;
+package ar.unrn.contracts.doclet;
 
 import com.sun.source.doctree.DocTree;
 import jdk.javadoc.doclet.Taglet;

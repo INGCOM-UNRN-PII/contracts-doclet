@@ -1,4 +1,4 @@
-package com.example.contracts.doclet;
+package ar.unrn.contracts.doclet;
 
 import jdk.javadoc.doclet.Taglet;
 import javax.lang.model.element.Element;

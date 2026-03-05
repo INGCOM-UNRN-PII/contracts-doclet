@@ -3,7 +3,7 @@ plugins {
     id 'maven-publish'
 }
 
-group = 'com.example.contracts'
+group = 'ar.unrn.contracts'
 version = '1.0.0'
 
 repositories {

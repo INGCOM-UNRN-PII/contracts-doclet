@@ -1,4 +1,4 @@
-package com.example.contracts.doclet;
+package ar.unrn.contracts.doclet;
 
 /**
  * Taglet para documentar invariantes en una clase o interfaz.

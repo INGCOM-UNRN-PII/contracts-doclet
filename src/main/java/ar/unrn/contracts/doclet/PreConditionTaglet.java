@@ -1,4 +1,4 @@
-package com.example.contracts.doclet;
+package ar.unrn.contracts.doclet;
 
 /**
  * Taglet para documentar precondiciones de un método o constructor.
