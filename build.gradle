@@ -53,9 +53,9 @@ publishing {
                 
                 developers {
                     developer {
-                        id = 'INGCOM-UNRN-PII'
-                        name = 'INGCOM UNRN PII'
-                        email = 'pii@unrn.edu.ar'
+                        id = 'martinvilu'
+                        name = 'Martín René Vilugrón'
+                        email = 'mrvilugron@unrn.edu.ar'
                     }
                 }
                 

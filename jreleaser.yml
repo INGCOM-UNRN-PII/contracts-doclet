@@ -3,7 +3,7 @@ project:
   description: Javadoc Taglets para documentar contratos de programación (Design by Contract)
   website: https://github.com/INGCOM-UNRN-PII/contracts-doclet
   authors:
-    - INGCOM UNRN PII
+    - martinvilu
   license: MIT
   inceptionYear: '2026'
   java:
