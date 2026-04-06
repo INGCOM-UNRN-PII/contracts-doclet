@@ -1,4 +1,4 @@
-package ar.unrn.contracts.doclet;
+package io.github.ingcom_unrn_pii.contracts_doclet;
 
 /**
  * Taglet para documentar precondiciones de un método o constructor.

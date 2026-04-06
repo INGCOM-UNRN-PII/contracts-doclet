@@ -1,10 +1,15 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
+    id 'signing'
 }
 
-group = 'ar.unrn.contracts'
+group = 'io.github.ingcom-unrn-pii'
 version = '1.0.0'
+
+base {
+    archivesName = 'contracts-doclet'
+}
 
 repositories {
     mavenCentral()
@@ -24,22 +29,61 @@ java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(25)
     }
+    withJavadocJar()
+    withSourcesJar()
 }
 
 publishing {
     publications {
         mavenJava(MavenPublication) {
             from components.java
+            
+            pom {
+                name = 'Contracts Doclet'
+                description = 'Javadoc Taglets para documentar contratos de programación (Design by Contract)'
+                url = 'https://github.com/INGCOM-UNRN-PII/contracts-doclet'
+                inceptionYear = '2026'
+                
+                licenses {
+                    license {
+                        name = 'MIT License'
+                        url = 'https://opensource.org/licenses/MIT'
+                    }
+                }
+                
+                developers {
+                    developer {
+                        id = 'INGCOM-UNRN-PII'
+                        name = 'INGCOM UNRN PII'
+                        email = 'pii@unrn.edu.ar'
+                    }
+                }
+                
+                scm {
+                    connection = 'scm:git:git://github.com/INGCOM-UNRN-PII/contracts-doclet.git'
+                    developerConnection = 'scm:git:ssh://github.com/INGCOM-UNRN-PII/contracts-doclet.git'
+                    url = 'https://github.com/INGCOM-UNRN-PII/contracts-doclet'
+                }
+            }
         }
     }
     repositories {
         maven {
             name = "GitHubPackages"
-            url = "https://maven.pkg.github.com/${System.getenv('GITHUB_REPOSITORY') ?: 'OWNER/REPOSITORY'}"
+            url = "https://maven.pkg.github.com/${System.getenv('GITHUB_REPOSITORY') ?: 'INGCOM-UNRN-PII/contracts-doclet'}"
             credentials {
                 username = System.getenv("GITHUB_ACTOR")
                 password = System.getenv("GITHUB_TOKEN")
             }
         }
     }
+}
+
+signing {
+    def signingKey = findProperty('signingKey')
+    def signingPassword = findProperty('signingPassword')
+    if (signingKey && signingPassword) {
+        useInMemoryPgpKeys(signingKey, signingPassword)
+    }
+    sign publishing.publications.mavenJava
 }

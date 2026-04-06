@@ -1,4 +1,4 @@
-package ar.unrn.contracts.doclet;
+package io.github.ingcom_unrn_pii.contracts_doclet;
 
 import jdk.javadoc.doclet.Doclet;
 import jdk.javadoc.doclet.DocletEnvironment;

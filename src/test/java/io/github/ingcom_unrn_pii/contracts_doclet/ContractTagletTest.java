@@ -1,4 +1,4 @@
-package ar.unrn.contracts.doclet;
+package io.github.ingcom_unrn_pii.contracts_doclet;
 
 import com.sun.source.doctree.DocTree;
 import org.junit.jupiter.api.Test;

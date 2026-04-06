@@ -1,4 +1,4 @@
-# Contract Docs Doclet
+# Contracts Doclet
 
 Una librería de Javadoc Taglets para documentar contratos de programación (Design by Contract) en proyectos Java.
 
@@ -22,10 +22,10 @@ Para usar este doclet en tu proyecto, configura la tarea `javadoc` de la siguien
     }
     ```
 
-2.  Añade la dependencia (ejemplo si está en GitHub Packages):
+2.  Añade la dependencia:
     ```gradle
     dependencies {
-        contractDoclet 'ar.unrn.contracts:contract-docs:1.0.0'
+        contractDoclet 'io.github.ingcom-unrn-pii:contracts-doclet:1.0.0'
     }
     ```
 
@@ -35,10 +35,10 @@ Para usar este doclet en tu proyecto, configura la tarea `javadoc` de la siguien
         options {
             tagletPath configurations.contractDoclet.files.toList()
             addMultilineStringsOption('taglet').setValue([
-                'ar.unrn.contracts.doclet.PreConditionTaglet',
-                'ar.unrn.contracts.doclet.PostConditionTaglet',
-                'ar.unrn.contracts.doclet.InvariantTaglet',
-                'ar.unrn.contracts.doclet.ThrowsContractTaglet'
+                'io.github.ingcom_unrn_pii.contracts_doclet.PreConditionTaglet',
+                'io.github.ingcom_unrn_pii.contracts_doclet.PostConditionTaglet',
+                'io.github.ingcom_unrn_pii.contracts_doclet.InvariantTaglet',
+                'io.github.ingcom_unrn_pii.contracts_doclet.ThrowsContractTaglet'
             ])
         }
     }
@@ -61,4 +61,4 @@ public class Account {
 
 ## Publicación
 
-El proyecto incluye una GitHub Action para publicar automáticamente en GitHub Packages cuando se crea un release.
+El proyecto incluye una GitHub Action para publicar automáticamente en Maven Central y crear releases en GitHub cuando se crea un tag.

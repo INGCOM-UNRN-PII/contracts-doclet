@@ -1,4 +1,4 @@
-package ar.unrn.contracts.doclet;
+package io.github.ingcom_unrn_pii.contracts_doclet;
 
 import jdk.javadoc.doclet.Taglet;
 import javax.lang.model.element.Element;
@@ -11,7 +11,7 @@ import java.util.Set;
  * Clase encargada de registrar todas las etiquetas de contrato de forma centralizada.
  * <p>
  * Permite usar un solo parámetro en el comando javadoc:
- * {@code -taglet com.example.contracts.doclet.ContractTaglets}
+ * {@code -taglet io.github.ingcom_unrn_pii.contracts_doclet.ContractTaglets}
  * para habilitar automáticamente @pre, @post, @inv y @throwsContract.
  * </p>
  */

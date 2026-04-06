@@ -1,0 +1,32 @@
+project:
+  name: contracts-doclet
+  description: Javadoc Taglets para documentar contratos de programación (Design by Contract)
+  website: https://github.com/INGCOM-UNRN-PII/contracts-doclet
+  authors:
+    - INGCOM UNRN PII
+  license: MIT
+  inceptionYear: '2026'
+  java:
+    groupId: io.github.ingcom-unrn-pii
+    artifactId: contracts-doclet
+    version: '11'
+
+release:
+  github:
+    overwrite: true
+    changelog:
+      formatted: ALWAYS
+      preset: conventional-commits
+
+signing:
+  active: ALWAYS
+  armored: true
+
+deploy:
+  maven:
+    mavenCentral:
+      sonatype:
+        active: ALWAYS
+        url: https://central.sonatype.com/api/v1/publisher
+        stagingRepositories:
+          - build/staging-deploy
