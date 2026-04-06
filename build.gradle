@@ -5,7 +5,7 @@ plugins {
 }
 
 group = 'io.github.ingcom-unrn-pii'
-version = '1.0.0'
+version = '1.0.3'
 
 base {
     archivesName = 'contracts-doclet'
