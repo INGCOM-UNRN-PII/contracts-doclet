@@ -2,98 +2,6 @@
 
 Este documento describe los pasos necesarios para configurar la publicación automática del paquete en Maven Central utilizando JReleaser y GitHub Actions.
 
-## Requisitos Previos
-
-### 1. Cuenta en Sonatype Central
-
-1. Crear una cuenta en [Sonatype Central Portal](https://central.sonatype.com/)
-2. Verificar el dominio o namespace (por ejemplo, `ar.unrn.contracts`)
-3. Generar un token de API:
-   - Ir a tu perfil → "Generate User Token"
-   - Guardar el username y token generados
-
-### 2. Clave GPG para Firmar Artefactos
-
-Maven Central requiere que todos los artefactos estén firmados con GPG.
-
-#### Generar una clave GPG:
-
-```bash
-# Generar nueva clave GPG
-gpg --full-generate-key
-# Seleccionar: RSA y RSA, 4096 bits, sin expiración
-# Usar un email asociado a tu cuenta GitHub
-
-# Listar claves
-gpg --list-secret-keys --keyid-format=long
-
-# Exportar clave pública (reemplazar KEY_ID con tu ID de clave)
-gpg --armor --export KEY_ID > public.key
-
-# Exportar clave privada
-gpg --armor --export-secret-keys KEY_ID > private.key
-
-# Publicar clave pública en servidor de claves
-gpg --keyserver keys.openpgp.org --send-keys KEY_ID
-gpg --keyserver keyserver.ubuntu.com --send-keys KEY_ID
-```
-
-## Configuración de GitHub Secrets
-
-En tu repositorio de GitHub, ve a Settings → Secrets and variables → Actions y agrega los siguientes secrets:
-
-### Secrets Requeridos:
-
-| Secret | Descripción | Ejemplo |
-|--------|-------------|---------|
-| `MAVEN_CENTRAL_USERNAME` | Username del token de Sonatype Central | `abc123...` |
-| `MAVEN_CENTRAL_TOKEN` | Token de Sonatype Central | `xyz789...` |
-| `GPG_PASSPHRASE` | Contraseña de tu clave GPG | `tu-contraseña-segura` |
-| `GPG_PUBLIC_KEY` | Contenido del archivo `public.key` | `-----BEGIN PGP PUBLIC KEY BLOCK-----...` |
-| `GPG_SECRET_KEY` | Contenido del archivo `private.key` | `-----BEGIN PGP PRIVATE KEY BLOCK-----...` |
-
-**Nota:** `GITHUB_TOKEN` ya está disponible automáticamente en GitHub Actions.
-
-## Actualizar Configuración del Proyecto
-
-### 1. Actualizar `build.gradle`
-
-Los placeholders ya están configurados para el repositorio `https://github.com/INGCOM-UNRN-PII/contracts-doclet`.
-
-Si necesitas modificar la información del desarrollador, edita la sección `developers` en `build.gradle`:
-
-```gradle
-pom {
-    // ...
-    developers {
-        developer {
-            id = 'tu-usuario-github'
-            name = 'Tu Nombre Completo'
-            email = 'tu.email@ejemplo.com'
-        }
-    }
-}
-```
-
-### 2. Actualizar `jreleaser.yml`
-
-La configuración ya está actualizada para el proyecto. Si necesitas modificar los autores, edita:
-
-```yaml
-project:
-  # ...
-  authors:
-    - Tu Nombre
-```
-
-### 3. Verificar la versión
-
-En `build.gradle`, asegúrate de que la versión esté correctamente configurada:
-
-```gradle
-version = '1.0.0'  // o la versión que corresponda
-```
-
 ## Proceso de Publicación
 
 ### Crear un Release
@@ -131,7 +39,29 @@ Asegúrate de que la clave GPG esté correctamente exportada en formato ASCII ar
 
 ### Error: "401 Unauthorized" en Maven Central
 
-Verifica que `MAVEN_CENTRAL_USERNAME` y `MAVEN_CENTRAL_TOKEN` sean correctos.
+**Causas posibles:**
+1. El `MAVEN_CENTRAL_USERNAME` o `MAVEN_CENTRAL_TOKEN` son incorrectos
+2. El token ha expirado o fue revocado
+3. Los secrets en GitHub tienen espacios en blanco adicionales
+
+**Solución:**
+- Ve a [Sonatype Central Portal](https://central.sonatype.com/) → Account
+- Genera un nuevo token ("Generate User Token")
+- Copia cuidadosamente el username y password (sin espacios extras)
+- Actualiza los secrets en GitHub Settings → Secrets and variables → Actions
+- Si ya existen, edítalos con "Update" (no crees duplicados)
+
+### Error: "No se puede encontrar el namespace" o "Namespace not verified"
+
+**Causa:**
+El namespace `io.github.ingcom-unrn-pii` no ha sido verificado en Sonatype Central.
+
+**Solución:**
+1. Ve a [Sonatype Central Portal](https://central.sonatype.com/)
+2. Navega a "Namespaces" en el menú
+3. Busca tu namespace o agrégalo si no existe
+4. Sigue el proceso de verificación (crear un repositorio temporal o agregar token en biografía)
+5. Espera a que la verificación se complete (es automática, tarda ~1 minuto)
 
 ### Error de verificación de namespace
 
@@ -178,10 +108,52 @@ El proyecto utiliza JReleaser mediante un archivo de configuración YAML (`jrele
 - Despliega a Maven Central
 - Firma artefactos automáticamente
 
+## Preguntas Frecuentes (FAQ)
+
+### ¿Cuál es la diferencia entre Sonatype Central y Sonatype OSSRH?
+
+**Sonatype Central** (central.sonatype.com) es la plataforma nueva y moderna para publicar en Maven Central. Es más simple, automatizada y no requiere abrir tickets JIRA. **Este proyecto usa Sonatype Central**.
+
+**Sonatype OSSRH** (oss.sonatype.org) es el sistema antiguo que requería crear tickets en JIRA y esperar aprobación manual. Ya no se recomienda para proyectos nuevos.
+
+### ¿Necesito pagar para publicar en Maven Central?
+
+No, Maven Central es completamente gratuito para proyectos de código abierto.
+
+### ¿Cuánto tarda en aparecer mi paquete en Maven Central después de publicar?
+
+- **Staging:** Inmediato (segundos)
+- **Maven Central búsqueda:** 15-30 minutos
+- **Propagación completa:** Hasta 2 horas
+- **Índices de búsqueda:** Puede tardar hasta 4 horas
+
+### ¿Puedo reutilizar las mismas credenciales en varios proyectos?
+
+Sí, el mismo `MAVEN_CENTRAL_USERNAME` y `MAVEN_CENTRAL_TOKEN` se pueden usar en todos tus proyectos bajo el mismo namespace verificado.
+
+### ¿Qué pasa si pierdo mi MAVEN_CENTRAL_TOKEN?
+
+No hay forma de recuperarlo. Debes generar un nuevo token en Sonatype Central Portal → Account → Generate User Token. Luego actualiza el secret en GitHub.
+
+### ¿Es seguro guardar las claves GPG en GitHub Secrets?
+
+Sí, GitHub Secrets están encriptados y solo son accesibles por los workflows de GitHub Actions. Nunca se exponen en logs ni son accesibles públicamente.
+
+### ¿Puedo publicar manualmente sin GitHub Actions?
+
+Sí, puedes ejecutar localmente:
+```bash
+./gradlew publish
+# Luego usar JReleaser CLI para el release
+```
+
+Sin embargo, necesitarás configurar las variables de entorno manualmente.
+
 ## Referencias
 
 - [JReleaser Documentation](https://jreleaser.org/guide/latest/)
 - [JReleaser GitHub Action](https://github.com/jreleaser/release-action)
 - [Sonatype Central Documentation](https://central.sonatype.org/publish/publish-guide/)
+- [Sonatype Central Portal](https://central.sonatype.com/)
 - [GPG Documentation](https://gnupg.org/documentation/)
 - [Conventional Commits](https://www.conventionalcommits.org/)
