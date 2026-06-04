@@ -29,8 +29,8 @@ jobs:
       - name: Build with Gradle
         run: ./gradlew build
       
-      - name: Publish artifacts
-        run: ./gradlew publish
+      - name: Publish to staging repository
+        run: ./gradlew publishAllPublicationsToMavenCentralStagingRepository
         env:
           ORG_GRADLE_PROJECT_signingKey: ${{ secrets.GPG_SECRET_KEY }}
           ORG_GRADLE_PROJECT_signingPassword: ${{ secrets.GPG_PASSPHRASE }}

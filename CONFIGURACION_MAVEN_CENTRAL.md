@@ -20,9 +20,11 @@ O también puedes activar el workflow manualmente desde GitHub Actions → "Publ
 
 1. **Construye** el proyecto con Gradle (incluyendo JAR de fuentes y Javadoc)
 2. **Firma** los artefactos con GPG
-3. **Publica** los artefactos firmados a staging
+3. **Publica** los artefactos firmados a un staging repository local
 4. **Despliega** a Maven Central usando JReleaser
 5. **Crea** un GitHub Release con changelog automático basado en commits convencionales
+
+**Nota:** El workflow publica directamente a Maven Central. No se publica en GitHub Packages para evitar problemas de autenticación y porque Maven Central es el repositorio estándar para bibliotecas Java públicas.
 
 ### Verificar la Publicación
 
@@ -148,6 +150,17 @@ Sí, puedes ejecutar localmente:
 ```
 
 Sin embargo, necesitarás configurar las variables de entorno manualmente.
+
+### ¿Por qué no se publica en GitHub Packages?
+
+Este proyecto está configurado para publicar solo en Maven Central por las siguientes razones:
+
+1. **Maven Central es el estándar** para bibliotecas Java públicas
+2. **GitHub Packages requiere autenticación** incluso para descargar paquetes públicos
+3. **Maven Central es más accesible** - cualquiera puede usar la dependencia sin configuración adicional
+4. **Evita duplicación** - no necesitas mantener el paquete en dos repositorios
+
+Si deseas publicar también en GitHub Packages, puedes agregar el paso al workflow, pero los usuarios necesitarán configurar credenciales para descargar el paquete.
 
 ## Referencias
 
